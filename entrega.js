@@ -53,6 +53,8 @@ function prepare(files) {
 }
 
 function showCalendar(page) {
+  // A visit saved in browser history must also respect the puzzle's opening day.
+  if (page === 'puzle.html' && Date.now() < new Date(2026, 11, 3).getTime()) page = 'index.html';
   calendar.page(page, page === 'index.html' && firstHandoff);
   if (page === 'index.html') firstHandoff = false;
 }
