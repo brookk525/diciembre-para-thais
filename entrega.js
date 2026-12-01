@@ -1,4 +1,5 @@
 'use strict';
+window.brookPlayer = new Audio();
 const frame = document.querySelector('iframe');
 const notice = document.querySelector('#aviso');
 const retry = document.querySelector('#retry');
@@ -44,7 +45,7 @@ function prepare(files) {
       if (!files[path] || path.endsWith('.html')) return original;
       return attr + '="' + asset(path) + '"';
     });
-    const bridge = '<meta name="referrer" content="no-referrer"><script>window.calendarAsset = parent.calendarAsset; window.signedDelivery = ' + handoff + ';<\/script>';
+    const bridge = '<meta name="referrer" content="no-referrer"><script>window.brookPlayer = parent.brookPlayer; window.calendarAsset = parent.calendarAsset; window.signedDelivery = ' + handoff + ';<\/script>';
     frame.srcdoc = html.replace('<head>', '<head>' + bridge);
     frame.hidden = false;
   }
