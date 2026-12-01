@@ -98,3 +98,6 @@ async function start() {
 }
 retry.onclick = start;
 start();
+window.addEventListener('hashchange', () => {
+  if (location.hash.slice(1) !== invitation) location.reload();
+});
